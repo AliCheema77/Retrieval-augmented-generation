@@ -87,3 +87,15 @@ def read_document(filename: str) -> str:
   if path.parent != DOCS_DIR.resolve() or not path.is_file():
       raise ValueError(f"Unknown document: {filename}")
   return path.read_text(encoding="utf-8")
+
+  @mcp.prompt()
+  def ask_documents(question: str) -> str:
+      """Ask a question that should be answered only from the documents."""
+      return (
+          "Answer the question below using only the search_documents tool. "
+          "Search more than once if needed, cite the source files, and say you "
+          f"don't know if the documents don't contain the answer.\n\nQuestion: {question}"
+      )
+
+  if __name__ == "__main__":
+      mcp.run()
