@@ -82,20 +82,22 @@ def search_documents(query: str) -> str:
 
 @mcp.resource("docs://{filename}")
 def read_document(filename: str) -> str:
-  """The full text of one document from the collection."""
-  path = (DOCS_DIR / filename).resolve()
-  if path.parent != DOCS_DIR.resolve() or not path.is_file():
-      raise ValueError(f"Unknown document: {filename}")
-  return path.read_text(encoding="utf-8")
+    """The full text of one document from the collection."""
+    path = (DOCS_DIR / filename).resolve()
+    if path.parent != DOCS_DIR.resolve() or not path.is_file():
+        raise ValueError(f"Unknown document: {filename}")
+    return path.read_text(encoding="utf-8")
 
-  @mcp.prompt()
-  def ask_documents(question: str) -> str:
-      """Ask a question that should be answered only from the documents."""
-      return (
-          "Answer the question below using only the search_documents tool. "
-          "Search more than once if needed, cite the source files, and say you "
-          f"don't know if the documents don't contain the answer.\n\nQuestion: {question}"
-      )
 
-  if __name__ == "__main__":
-      mcp.run()
+@mcp.prompt()
+def ask_documents(question: str) -> str:
+    """Ask a question that should be answered only from the documents."""
+    return (
+        "Answer the question below using only the search_documents tool. "
+        "Search more than once if needed, cite the source files, and say you "
+        f"don't know if the documents don't contain the answer.\n\nQuestion: {question}"
+    )
+
+
+if __name__ == "__main__":
+    mcp.run()
